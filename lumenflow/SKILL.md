@@ -50,6 +50,7 @@ For canvas or workflow model selection, including subsidized offerings, read [re
 | Quote canvas video without generating | `canvas-quote CANVAS_ID --file FILE` |
 | Download a finished canvas result | `canvas-download CANVAS_ID MEDIA_ID --output FILE` |
 | Compare original scripts and current storyboards | `review-materials PROJECT_ID --episode-from 31 --episode-to 40` |
+| List my projects or find a project ID by title | `projects` (requires `project:read`; returns `title` and `project_id` for each owned project in the Token’s range) |
 | See approved styles | `styles` |
 | Create only | `create` |
 | Create an empty project | `create-empty --title TITLE --idempotency-key KEY` |

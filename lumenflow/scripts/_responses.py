@@ -132,6 +132,8 @@ def validate_endpoint_response(method, path, value):
     elif method == "GET" and route == "/styles":
         schema = {"styles": [{"style_id": text, "name": text, "description": text}],
                   "aspect_ratios": [text], "default_style_id": nullable(text), "default_aspect_ratio": text}
+    elif method == "GET" and route == "/projects":
+        schema = {"projects": [{"project_id": text, "title": text}], "next_cursor": nullable(text)}
     elif method == "POST" and route == "/projects":
         schema = PROJECT
     elif match := re.fullmatch(r"/projects/[A-Za-z0-9_-]+/(.+)", route):

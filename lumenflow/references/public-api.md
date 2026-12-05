@@ -37,6 +37,7 @@ The client refuses:
 | Capability | Method and path | Scope |
 |---|---|---|
 | Verify token | `GET /session` | Any public scope |
+| List your projects (`projects` CLI command) | `GET /projects` | `project:read` |
 | List public styles | `GET /styles` | `style:read` |
 | Create project | `POST /projects` | `project:write` |
 | Quote parsing | `GET /projects/{project_id}/parse-quote` | `project:write` |

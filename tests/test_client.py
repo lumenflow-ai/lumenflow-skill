@@ -341,6 +341,20 @@ class ClientRetryTests(unittest.TestCase):
 
 
 class ClientContractTests(unittest.TestCase):
+    def test_projects_collects_all_pages(self) -> None:
+        first = {"title": "短剧 A", "project_id": "prj_a"}
+        second = {"title": "短剧 B", "project_id": "prj_b"}
+        opener = FakeOpener([
+            FakeResponse({"projects": [first], "next_cursor": "prj_a"}),
+            FakeResponse({"projects": [second], "next_cursor": None}),
+        ])
+        client = LumenflowClient(config(), opener=opener)
+        self.assertEqual(client.projects(), {"projects": [first, second]})
+        self.assertEqual([req.full_url for req in opener.requests], [
+            "https://api.example.com/open/v1/projects",
+            "https://api.example.com/open/v1/projects?after=prj_a",
+        ])
+
     def test_capability_methods_use_only_documented_paths(self) -> None:
         opener = FakeOpener([FakeResponse({}) for _ in range(6)])
         client = LumenflowClient(config(), opener=opener)
