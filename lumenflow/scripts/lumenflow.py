@@ -95,6 +95,7 @@ def build_parser() -> argparse.ArgumentParser:
     commands.add_parser("new-key", help="Generate an operation key offline; retain and reuse it with identical input after uncertainty.")
     commands.add_parser("credential-status", help="Offline presence check in this process. Never displays the credential.")
     commands.add_parser("auth-check", help="Verify the configured token.")
+    commands.add_parser("projects", help="List your projects with their titles and project IDs.")
     commands.add_parser("styles", help="List approved public project styles.")
 
     empty = commands.add_parser("create-empty", help="Create an empty project without parsing.")
@@ -348,6 +349,8 @@ def execute(args: argparse.Namespace, client: LumenflowClient) -> Any:
         return client.batch(args.project_id, args.command.removeprefix("batch-"), payload, idempotency_key=args.idempotency_key)
     if args.command == "auth-check":
         return client.session()
+    if args.command == "projects":
+        return client.projects()
     if args.command == "styles":
         return client.styles()
     if args.command == "create":

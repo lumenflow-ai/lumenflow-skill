@@ -220,6 +220,25 @@ class LumenflowClient:
                              f"/projects/{quote(project_id, safe='')}/{paths[kind]}",
                              payload=payload, idempotency_key=validate_idempotency_key(idempotency_key))
 
+    def projects(self) -> dict:
+        projects = []
+        after = ""
+        while True:
+            path = "/projects" if not after else f"/projects?after={quote(after, safe='')}"
+            page = self._request("GET", path)
+            if not isinstance(page, dict) or not isinstance(page.get("projects"), list) or "next_cursor" not in page:
+                raise LumenflowError("invalid_response", "Invalid project list.")
+            for item in page["projects"]:
+                if not isinstance(item, dict) or not isinstance(item.get("project_id"), str) or not isinstance(item.get("title"), str):
+                    raise LumenflowError("invalid_response", "Invalid project entry.")
+                projects.append({"project_id": item["project_id"], "title": item["title"]})
+            cursor = page["next_cursor"]
+            if cursor is None:
+                return {"projects": projects}
+            if not isinstance(cursor, str) or cursor <= after:
+                raise LumenflowError("invalid_response", "Invalid project list cursor.")
+            after = cursor
+
     def styles(self) -> Any:
         return self._request("GET", "/styles")
 
